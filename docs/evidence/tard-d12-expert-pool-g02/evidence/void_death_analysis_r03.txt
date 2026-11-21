@@ -1,0 +1,15 @@
+CORRECTION: the void is 0.16 m wide at 16.52-16.68; 17.83 is the end of the
+whole block (landing pad included), not the far lip. The B6 staircase in this
+layout spans 13.63-16.52, so spawning at 15.0 puts the teacher ON the stairs.
+
+all-step x: min 0.0 median 15.32 max 16.33
+steps within 16.40-16.75 (lip window): 0
+steps with all four feet airborne in 16.30-17.00: 0
+
+per-env maximum x reach:
+  env0: 15.20
+  env1: 15.51
+  env2: 15.84
+  env3: 14.95
+  env4: 15.57
+  env5: 16.33

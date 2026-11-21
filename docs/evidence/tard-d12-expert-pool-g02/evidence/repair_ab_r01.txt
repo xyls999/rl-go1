@@ -1,0 +1,6 @@
+== /config/Desktop/sim/reports/diagnostics/tard_g02_workspace/reports/repair_ab_a01/off/trace.jsonl
+eps 12 median 3.21 max 18.24 fallen 11
+cross10 3 cross16.3 1 cross20.3 0
+== /config/Desktop/sim/reports/diagnostics/tard_g02_workspace/reports/repair_ab_a02/on/trace.jsonl
+eps 18 median 16.23 max 21.72 fallen 15
+cross10 10 cross16.3 9 cross20.3 1

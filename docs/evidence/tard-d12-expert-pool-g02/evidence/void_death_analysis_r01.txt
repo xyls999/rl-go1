@@ -1,0 +1,5 @@
+SCOPE repair arm (predicted-footfall routing + candidate repair) on the modified course, 6 envs x 30 s
+Void 1 spans course x 16.52-17.83 in this layout; the lip is 16.52
+
+
+episodes reaching 15.0 m: 0/9

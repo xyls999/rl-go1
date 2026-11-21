@@ -1,0 +1,15 @@
+HIGHSTAIRS B11 (course-local 24.14-30.28, one 0.17 m riser at step index 2)
+16 envs, 120 s, unchanged course, absolute spawn patch, entry speed 0.35-0.80 m/s
+Flat corridor between B10 (tires, ends 23.64) and B11 (starts 24.14) is 0.50 m.
+
+frozen highstairs, spawn 23.90                               rows=16 x_max= 24.17 min_steps=  20 success=0
+highstairs 150 it, course reward, spawn 23.90                rows=16 x_max= 24.24 min_steps=  13 success=0
+highstairs 250 it, segment reward, spawn 23.90               rows= 3 x_max= 24.13 min_steps=  15 success=0
+highstairs 250 it, segment reward + entry rand, spawn 23.90  rows=17 x_max= 24.11 min_steps=  13 success=0
+frozen highstairs, spawn 22.50 (inside tire field)           rows= 9 x_max= 22.74 min_steps=   8 success=0
+jump expert long, spawn 23.90                                rows= 7 x_max= 23.96 min_steps=  12 success=0
+
+READ: every configuration dies between x=21.2 and 24.3 with episodes as short as 8 steps.
+A 0.17 m riser 0.24 m from a standstill spawn is not an attainable entry state; the deployed
+D10 relay hands over at 23.89 with the robot already moving mid-stride. Standalone segment-entry
+evaluation in this 0.5 m corridor measures spawn collision, not expert capability.

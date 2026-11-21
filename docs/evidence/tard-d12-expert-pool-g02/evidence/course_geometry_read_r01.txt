@@ -1,0 +1,65 @@
+LOCK_ACQUIRED
+--- GAP WIDTH CONSTANTS
+31:GAP_WIDTH_MIN = 0.08
+32:GAP_WIDTH_MAX = 0.70
+33:GAP_JUMP_WIDTH_M = 0.26
+37:GAP_JUMP_THRESHOLD_M = GAP_JUMP_WIDTH_M
+742:        def gap_block(x0, pad=GAP_LANDING_PAD_M, rhythm=False,
+768:                base_width = GAP_WIDTH_MIN + (GAP_LONG_WIDTH_MAX - GAP_WIDTH_MIN) * difficulty
+775:            band_lo = GAP_WIDTH_MIN if width_lo is None else float(width_lo)
+800:                    "rhythm": bool(rhythm),
+801:                    "jump_required": bool(width > GAP_JUMP_WIDTH_M),
+923:                                                 else GAP_WIDTH_MIN * entrance_width_scale),
+962:                                   width_hi=GAP_LONG_WIDTH_MAX, rhythm=True,
+1164:                                       width_lo=GAP_WIDTH_MIN,
+1177:                                       width_lo=GAP_WIDTH_MIN,
+1319:            "wide_gap_count": int(sum(1 for w in gap_widths if w > GAP_JUMP_WIDTH_M)),
+1554:                                           GAP_JUMP_WIDTH_M))
+--- FINAL STAIRS / RISER SOURCE
+16:# without its leading edge jamming on the next riser, so they stay >= 0.35 m.
+27:# trench cannot step back out (deeper than the 0.16 m riser envelope), which
+486:        # level lead-in, then a dense mix of slopes, dips, stairways whose risers
+499:        # degrees, so risers stay <= 0.16 m and slopes <= 30 degrees.
+509:        risers = []
+584:            # envelope: ramp up, cross a short plateau, drop one legal riser, then
+586:            # kinematic limit as a stairway riser.
+624:                         tread_range=None, riser_height=None, landing_range=(0.30, 0.60),
+626:            # Short stairways mix 3-5 risers. The long variant below reuses this
+638:                # risers per direction is the smallest useful staircase.
+643:                    if riser_height is None else np.full(count, float(riser_height)))
+648:            # families and the three-riser approach remain their own lessons.
+683:            risers.extend(float(value) for value in rise)
+693:                    "riser_heights": [float(value) for value in rise],
+701:            # 7-9 risers per direction: ~6-7 m of continuous staircase inside one
+702:            # tile, still capped by the same kinematic envelope (riser <= 0.16 m,
+704:            # riser count shrinks automatically when the short blocks ahead of it
+749:            # lip may sit up to one legal riser lower than the near edge. Width
+889:            # Pick one riser height per tile: the first and last stair sections
+892:            shared_riser = float(rng.uniform(0.04, 0.04 + 0.12 * difficulty))
+894:            shared_riser *= stair_scale
+900:                return stairs_block(x0, steps=3, riser_height=shared_riser)
+980:                cursor = stairs_block(cursor, steps=8, kind="final_stairs",
+983:                                      riser_height=shared_riser,
+984:                                      high_step_rise=0.17 * high_scale)
+1038:                # run itself: an ascending family climbs the risers then ramps
+1040:                # walks the risers down. Either way the block ends at the datum.
+1049:                    # Scale the riser count with difficulty. A long staircase
+1052:                    # shorter 5-7 riser staircase at d1 was worth +0.40 on that
+1107:                    risers.extend([rise] * count)
+--- COMBINED ROUTE BLOCK BUILDER
+173:def build_tile(kind: str, difficulty: float, rng: np.random.Generator, obstacles: bool):
+571:            blocks.append(
+612:            blocks.append(
+686:            blocks.append(
+720:            blocks.append({"kind": "rough", "start": float(x0), "end": float(x1), "peak": 0.0})
+737:            blocks.append(
+791:            blocks.append(
+881:                blocks.append({"kind": "tire_field", "start": float(x0),
+1029:                blocks.append({
+1109:                    blocks.append({
+1154:                blocks.append({"kind": "tire_field", "start": float(x0), "end": float(x),
+1454:        result.metadata["course_profile"] = course_metadata
+1551:        profile = mesh.metadata.get("course_profile", {})
+1581:        combined_route_blocks.append(route_bounds)
+1594:            blocks = mesh.metadata["course_profile"]["blocks"]
+--- READ_END

@@ -1,0 +1,97 @@
+LOCK_ACQUIRED
+2026-11-17T10:12:42+00:00
+--- SPAWN LIST PARSING (runtime 370-400)
+        self._fell_into_gap = torch.zeros_like(self._success)
+        # Soft-dynamics respawn (training only): keep the last upright pose so a
+        # failed attempt continues from the lip instead of lying until timeout.
+        self._soft_respawn = os.environ.get("GO1_SOFT_RESPAWN") == "1"
+        # Mid-route spawn (slice training): the teacher spawns at the slice's
+        # start offset in x and succeeds at the slice's end; the rest of the
+        # mixed route is cut off by the episode boundary.
+        spawn_list_raw = os.environ.get("GO1_SPAWN_LIST", "")
+        spawn_values = [float(v) for v in spawn_list_raw.split(",") if v.strip()]
+        self._spawn_list = (
+            torch.tensor(spawn_values, device=self.device) if spawn_values else None
+        )
+        self._slice_spawn = (float(os.environ.get("GO1_SLICE_SPAWN_X", "0"))
+                             if os.environ.get("GO1_SLICE_TRAIN") == "1" else 0.0)
+        self._slice_goal = (float(os.environ.get("GO1_SLICE_GOAL_X", "33.1"))
+                            if os.environ.get("GO1_SLICE_TRAIN") == "1" else 33.1)
+        self._safe_pos = self.robot.data.root_link_pos_w.clone()
+        self._safe_quat = self.robot.data.root_link_quat_w.clone()
+        self._safe_joint = self.robot.data.joint_pos.clone()
+        self._gap_foot_streak = torch.zeros(self.num_envs, dtype=torch.long, device=self.device)
+        self._v9_contact_mode = os.environ.get("GO1_V9_GAP_CONTACT") == "1"
+        if self._v9_contact_mode:
+            self._v9_all_gap_bounds = env.scene.terrain.all_gap_segments
+            if self._v9_all_gap_bounds.shape != (self.num_envs, 24, 3):
+                raise ValueError("v9 all-gap metadata must have shape [N,24,3]")
+            foot_ids = set(self._foot_ids)
+            self._v9_nonfoot_sensor_ids = [i for i in range(len(self.contact_sensor.body_names)) if i not in foot_ids]
+            if not self._v9_nonfoot_sensor_ids:
+                raise ValueError("v9 requires observed nonfoot contact bodies")
+            self._v9_nonfoot_robot_ids = []
+            for sensor_id in self._v9_nonfoot_sensor_ids:
+--- RESET PATH (runtime 2820-2880)
+            return []
+        return [dict(env=i, episode_id=int(self._episode_id[i].item()), complete=False,
+                     **self._full_relay.snapshot(i, bool(self._success[i].item()),
+                         bool(self._fallen[i].item()), bool(self._fell_into_gap[i].item()),
+                         bool(self._out_of_bounds[i].item()), bool(self._collision[i].item()))) for i in range(self.num_envs)]
+
+    def reset(self, env_ids):
+        ids = torch.as_tensor(env_ids, dtype=torch.long, device=self.device)
+        if ids.numel() == 0:
+            return
+        self._reward_cache_tick = -1
+        if self._long_probe is not None:
+            pose = torch.cat((self.robot.data.root_link_pos_w[ids].clone(),
+                              self.robot.data.root_link_quat_w[ids]), dim=-1)
+            pose[:, 0] = self.env.scene.env_origins[ids, 0] + self._long_probe.spawn_x[ids]
+            self.robot.write_root_pose_to_sim(pose, ids)
+            self.robot.write_root_velocity_to_sim(torch.zeros(ids.numel(), 6, device=self.device), ids)
+            joint_pos = self.robot.data.joint_pos[ids].clone()
+            self.robot.write_joint_state_to_sim(joint_pos, torch.zeros_like(joint_pos), None, ids)
+        elif self._spawn_list is not None:
+            # Spawn-point curriculum: each reset draws its offset from a list, so
+            # hard segments (the tall stair, the first trench) get dense practice
+            # instead of one visit per full-route attempt.
+            pick = self._spawn_list[torch.randint(
+                self._spawn_list.numel(), (ids.numel(),), device=self.device)]
+            offset = torch.stack(
+                (pick, torch.zeros_like(pick), torch.zeros_like(pick)), dim=-1)
+            pose = torch.cat((
+                self.robot.data.root_link_pos_w[ids] + offset,
+                self.robot.data.root_link_quat_w[ids]), dim=-1)
+            self.robot.write_root_pose_to_sim(pose, ids)
+            self.robot.write_root_velocity_to_sim(
+                torch.zeros(ids.numel(), 6, device=self.device), ids)
+        elif self._slice_spawn > 0.0:
+            pose = torch.cat((
+                self.robot.data.root_link_pos_w[ids] \
+                + torch.tensor([self._slice_spawn, 0.0, 0.0], device=self.device),
+                self.robot.data.root_link_quat_w[ids]), dim=-1)
+            self.robot.write_root_pose_to_sim(pose, ids)
+            self.robot.write_root_velocity_to_sim(
+                torch.zeros(ids.numel(), 6, device=self.device), ids)
+        self._locomotion_reward_cache = {}
+        self._nav_v2_terms_cache = {}
+        self._nav_v2_last_index = -1
+        self._loco_v2_terms_cache = {}
+        if self._camera_events:
+            self._camera_events[-1]["reset_mask"][ids] = True
+        self._episode_id[ids] += 1
+        if self._full_relay is not None:
+            # The manager may already have teleported the robot.  Only inspect
+            # cached terminal coordinates; never advance stage or hand off here.
+            self._full_relay.record_terminal_positions(ids, self._terminal_course_xy[:, 0], self.current_tick)
+        # Attribute the finished episode to its environment before anything is
+        # cleared. The termination flags and the per-episode sums are only valid
+        # here: reading them later in this method reports an always-zero stage
+        # report, which is exactly the bug this placement fixes.
+        for env_id in ids.tolist():
+            samples = max(1.0, float(self._velocity_samples[env_id].item()))
+            course_xy = self._terminal_course_xy[env_id]
+            self._stage_records.append({
+                "env": int(env_id),
+--- SPAWN_READ_END

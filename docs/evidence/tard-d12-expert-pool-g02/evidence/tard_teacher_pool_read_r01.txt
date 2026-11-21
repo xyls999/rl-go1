@@ -1,0 +1,17 @@
+LOCK_ACQUIRED
+--- TEACHER POOL ENV VARS
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:133:        if self._d11_student_only and (not self._full_relay_enabled or os.environ.get("GO1_V29_TEACHER_DISTILL") == "1" or jump_policy is not None or base_policy is not None):
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:526:        self._v29_pool = None
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:530:        if os.environ.get("GO1_V29_TEACHER_DISTILL") == "1":
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:567:            self._v29_pool = TeacherPool(actors, self.num_envs, self.device)
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:585:                missing = set(self._v128_candidates) - set(self._v29_pool.names)
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:621:                    teacher_pool=self._v29_pool is not None,
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:632:                if (not self._a06_observation_d08 or self._v29_pool is None
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:639:                if set(TEACHERS) - set(self._v29_pool.names):
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:641:            if self._v29_pool is not None:
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:642:                for actor in self._v29_pool.actors.values():
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:1048:                self._v29_pool.reset_handoffs(self._v128_last_teacher, selected)
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:1063:                for name in self._v29_pool.names:
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:1067:                    means_by_name[name] = self._v29_pool.act(name, obs, all_ids)
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:1078:                means_by_name = {name: self._v29_pool.act(name, pool_obs, all_ids)
+/config/Desktop/sim/reports/diagnostics/tard_g02_workspace/source/go1_hier_sim/go1_hier_sim/envs/runtime.py:1079:                                 for name in self._v29_pool.names}

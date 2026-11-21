@@ -1,0 +1,29 @@
+LOCK_ACQUIRED
+FIXED
+   798             # so clipping to it would erase the reduction.
+   799             scale = _simplify_gap_scale()
+   800             if scale != 1.0 and width > GAP_JUMP_THRESHOLD_M:
+   801                 # Only the long voids are authorised for simplification; the
+   802                 # entrance gaps must keep their trained width, otherwise the
+   803                 # start segment degrades.
+   804                 scaled = width * scale
+   805                 width = float(np.clip(scaled, min(band_lo, scaled), band_hi))
+   806             # The floor sits deep enough that standing in the trench is
+SHOWN
+SIMPLIFY_FLAG 1
+BLOCK_COUNT 13
+BLOCK 00 gap width=0.0816 jump_required=False start=4.300
+BLOCK 01 gap width=0.0816 jump_required=False start=5.082
+BLOCK 02 gap width=0.0821 jump_required=False start=5.863
+BLOCK 03 tire_field start=7.145 end=9.625
+BLOCK 04 slope start=10.125 end=12.424
+BLOCK 05 slope start=12.424 end=14.628
+BLOCK 06 stairs start=15.128 end=18.020
+BLOCK 07 gap width=0.1605 jump_required=False start=19.320
+BLOCK 08 gap width=0.1627 jump_required=False start=20.631
+BLOCK 09 gap width=0.1650 jump_required=False start=21.943
+BLOCK 10 tire_field start=23.758 end=26.238
+BLOCK 11 final_stairs max_riser=0.1200 risers=[0.048, 0.048, 0.12, 0.048, 0.048, 0.048, 0.048, 0.048]
+BLOCK 12 tire_field start=33.378 end=37.098
+ROUTE_BOUNDS [[1.2999999523162842, 2.0820000171661377], [2.0820000171661377, 2.86299991607666], [2.86299991607666, 3.6449999809265137], [4.144999980926514, 6.625], [7.125, 9.423999786376953], [9.423999786376953, 11.628000259399414], [12.128000259399414, 15.020000457763672], [16.31999969482422, 17.631000518798828], [17.631000518798828, 18.94300079345703], [18.94300079345703, 20.257999420166016], [20.757999420166016, 23.238000869750977], [23.738000869750977, 29.878000259399414], [30.378000259399414, 34.097999572753906]]
+DONE

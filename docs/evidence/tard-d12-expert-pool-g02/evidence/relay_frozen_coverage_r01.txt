@@ -1,0 +1,12 @@
+SCOPE frozen teacher pool, hand-off (relay eps=1.0), modified course (B11 risers 0.012, voids kept), 16 envs x 120 s
+records 10 success 0 fallen 10
+course_x min/med/max 2.93 7.85 22.68
+stage0 entrance    reached= 10/10
+stage1 tire        reached=  5/10
+stage2 slopes      reached=  5/10
+stage3 junction    reached=  5/10
+stage4 long        reached=  2/10
+stage5 tire        reached=  2/10
+stage6 highstairs  reached=  0/10
+stage7 tire        reached=  0/10
+terminal bins {'0-5': 5, '10-15': 3, '20-25': 2}

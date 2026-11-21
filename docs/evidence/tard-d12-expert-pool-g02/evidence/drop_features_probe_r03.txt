@@ -1,0 +1,13 @@
+BLOCK 00 gap width=0.0816 depth=0.5650
+BLOCK 01 gap width=0.0816 depth=0.5650
+BLOCK 02 gap width=0.0821 depth=0.5669
+BLOCK 03 tire_field 6.645-9.125
+BLOCK 04 slope      9.125-11.424
+BLOCK 05 slope      11.424-13.628
+BLOCK 06 stairs     13.628-16.520
+BLOCK 07 gap width=0.1605 depth=0.0000
+BLOCK 08 gap width=0.1627 depth=0.0000
+BLOCK 09 gap width=0.1650 depth=0.0000
+BLOCK 10 tire_field 20.458-22.938
+BLOCK 11 final_stairs max_riser=0.0000
+BLOCK 12 tire_field 26.038-32.858

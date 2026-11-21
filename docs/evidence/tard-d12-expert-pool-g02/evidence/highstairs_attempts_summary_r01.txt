@@ -1,0 +1,9 @@
+HIGHSTAIRS segment (spawn 23.90 -> goal 30.28), 16 envs, unchanged course
+Baseline frozen expert: 0/16 success (a02 sweep)
+entry01   rows=17 x_min= 23.74 x_med= 23.81 x_max= 24.11 success=0
+pilot01   rows=16 x_min= 23.73 x_med= 24.13 x_max= 24.24 success=0
+segrew01  rows= 3 x_min= 23.98 x_med= 24.04 x_max= 24.13 success=0
+
+Training settings: pilot01 = 150 iters, course-finish reward; segrew01 = 250 iters, segment reward;
+entry01 = 250 iters, segment reward + entry speed 0.35-0.80 m/s and yaw +/-0.05 rad.
+All three fail before course x 24.2, i.e. at the first riser of the 8-step staircase.

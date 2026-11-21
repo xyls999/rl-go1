@@ -1,0 +1,12 @@
+SCOPE simplified course, 8 existing teachers, relay eps=1.0, 16 envs, 120 s
+records 16 success 0 fallen 16
+course_x min/med/max 2.52 3.14 17.04
+stage0 entrance    reached= 16/16
+stage1 tire        reached=  3/16
+stage2 slopes      reached=  3/16
+stage3 junction    reached=  2/16
+stage4 long        reached=  1/16
+stage5 tire        reached=  0/16
+stage6 highstairs  reached=  0/16
+stage7 tire        reached=  0/16
+terminal bins {'0-5': 13, '10-15': 2, '15-20': 1}

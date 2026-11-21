@@ -1,0 +1,8 @@
+entrance success 0.0 fallen 1.0 gap 0.062 timeout 0.0 eps 16
+highstairs success 0.0 fallen 1.0 gap 0.0 timeout 0.0 eps 16
+junction success 0.0 fallen 0.882 gap 0.125 timeout 0.0 eps 16
+long success 0.0 fallen 0.955 gap 0.125 timeout 0.0 eps 16
+midstairs success 0.0 fallen 1.0 gap 0.0 timeout 0.0 eps 16
+slopes success 0.0 fallen 1.0 gap 0.0 timeout 0.0 eps 16
+tire_b12 success 1.0 fallen 0.0 gap 0.0 timeout 0.0 eps 16
+tire_b3 success 0.0 fallen 1.0 gap 0.0 timeout 0.0 eps 16

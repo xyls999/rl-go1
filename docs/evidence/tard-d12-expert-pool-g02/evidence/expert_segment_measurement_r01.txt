@@ -1,0 +1,35 @@
+EXPERT_SEGMENT_MEASUREMENT
+BLOCK_TABLE {"0": ["gap", 1.3, 2.08], "1": ["gap", 2.08, 2.86], "2": ["gap", 2.86, 3.65], "3": ["tire_field", 4.15, 6.63], "4": ["slope_up", 7.13, 9.42], "5": ["slope_down", 9.42, 11.63], "6": ["stairs3", 12.13, 15.02], "7": ["gap_jump", 16.32, 17.76], "8": ["gap_jump", 17.76, 19.21], "9": ["gap_jump", 19.21, 20.66], "10": ["tire_field", 21.16, 23.64], "11": ["final_stairs8", 24.14, 30.28], "12": ["tire_field", 30.78, 33.88]}
+--- EXPERT entrance episodes=32
+   x_min=2.43 x_median=3.23 x_max=14.79 steps_median=221
+   flags={'fallen': 32}
+   segment_blocks=[0, 1, 2] segment_end=3.65 reached_segment_end=9/32 rate=0.281
+--- EXPERT tire episodes=38
+   x_min=1.27 x_median=1.76 x_max=14.49 steps_median=190
+   flags={'fallen': 38, 'collision': 7}
+   segment_blocks=[3, 10, 12] segment_end=33.88 reached_segment_end=0/38 rate=0.000
+--- EXPERT slopes episodes=36
+   x_min=1.61 x_median=3.19 x_max=14.49 steps_median=214
+   flags={'fallen': 36}
+   segment_blocks=[4, 5] segment_end=11.63 reached_segment_end=5/36 rate=0.139
+--- EXPERT midstairs episodes=32
+   x_min=2.32 x_median=3.20 x_max=14.76 steps_median=225
+   flags={'fallen': 32, 'collision': 1}
+   segment_blocks=[6] segment_end=15.02 reached_segment_end=0/32 rate=0.000
+--- EXPERT junction episodes=41
+   x_min=1.89 x_median=3.20 x_max=14.52 steps_median=212
+   flags={'fallen': 41, 'collision': 2}
+   segment_blocks=[7] segment_end=17.76 reached_segment_end=0/41 rate=0.000
+--- EXPERT long episodes=48
+   x_min=1.33 x_median=1.86 x_max=20.66 steps_median=145
+   flags={'fallen': 48, 'collision': 5}
+   segment_blocks=[7, 8, 9] segment_end=20.66 reached_segment_end=1/48 rate=0.021
+--- EXPERT highstairs episodes=37
+   x_min=1.45 x_median=3.16 x_max=14.83 steps_median=204
+   flags={'fallen': 37, 'collision': 4}
+   segment_blocks=[11] segment_end=30.28 reached_segment_end=0/37 rate=0.000
+--- EXPERT general episodes=33
+   x_min=2.40 x_median=3.22 x_max=20.07 steps_median=217
+   flags={'fallen': 33, 'collision': 3}
+SUMMARY_JSON {"entrance": {"episodes": 32, "flags": {"fallen": 32}, "rate": 0.281, "reached_segment_end": 9, "segment_end": 3.65, "x_max": 14.788, "x_median": 3.229}, "general": {"episodes": 33, "flags": {"collision": 3, "fallen": 33}, "rate": null, "reached_segment_end": null, "segment_end": null, "x_max": 20.068, "x_median": 3.221}, "highstairs": {"episodes": 37, "flags": {"collision": 4, "fallen": 37}, "rate": 0.0, "reached_segment_end": 0, "segment_end": 30.28, "x_max": 14.833, "x_median": 3.156}, "junction": {"episodes": 41, "flags": {"collision": 2, "fallen": 41}, "rate": 0.0, "reached_segment_end": 0, "segment_end": 17.76, "x_max": 14.523, "x_median": 3.205}, "long": {"episodes": 48, "flags": {"collision": 5, "fallen": 48}, "rate": 0.021, "reached_segment_end": 1, "segment_end": 20.66, "x_max": 20.664, "x_median": 1.865}, "midstairs": {"episodes": 32, "flags": {"collision": 1, "fallen": 32}, "rate": 0.0, "reached_segment_end": 0, "segment_end": 15.02, "x_max": 14.758, "x_median": 3.205}, "slopes": {"episodes": 36, "flags": {"fallen": 36}, "rate": 0.139, "reached_segment_end": 5, "segment_end": 11.63, "x_max": 14.488, "x_median": 3.193}, "tire": {"episodes": 38, "flags": {"collision": 7, "fallen": 38}, "rate": 0.0, "reached_segment_end": 0, "segment_end": 33.88, "x_max": 14.489, "x_median": 1.764}}
+--- MEASUREMENT_END

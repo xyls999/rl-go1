@@ -1,0 +1,114 @@
+LOCK_ACQUIRED
+        def gap_block(x0, pad=GAP_LANDING_PAD_M, rhythm=False,
+                      width_lo=None, width_hi=None, depth_floor=None, progress_x=None):
+            # A rectangular trench: short ones are walked and long ones leaped.
+            # The void spans
+            # [x0, x2] across the whole tile width, so it cannot be walked
+            # around; its floor sits a fixed depth below the datum (deeper than
+            # the 0.16 m step envelope) so stepping in is unrecoverable. The far
+            # lip may sit up to one legal riser lower than the near edge. Width
+            # and drop come from the difficulty, so the same builder serves the
+            # dedicated-gap curriculum and the mixed route. The solid ground and
+            # the low floor are emitted by the caller from this registration.
+            # Within-tile curriculum: the route opens with gaps the warmed
+            # walking gait can clear and widens toward the finish, so each
+            # episode is itself a lesson from easy to hard (the user-approved
+            # standard-to-aggressive progression).
+            # Width is the curriculum variable. It starts narrow enough that the
+            # walking gait already carries it at difficulty 0 and widens towards
+            # the published generalist range (~0.4 m) at difficulty 1. Each
+            # episode still runs easy-to-hard because the width also grows along
+            # the route, but the whole range stays inside what one policy can
+            # learn instead of opening at a jump specialist's exam width.
+            if width_lo is None or width_hi is None:
+                # Default band stops at the physically crossable limit: the old
+                # 0.70 m maximum could not be cleared at the 0.8 m/s speed cap,
+                # so every un-banded route (gap_course, combined) now builds
+                # gaps a Go1 can actually clear.
+                base_width = GAP_WIDTH_MIN + (GAP_LONG_WIDTH_MAX - GAP_WIDTH_MIN) * difficulty
+            else:
+                # Explicit band: short and long gap widths remain separated
+                # even when both kinds are placed on a mixed tile.
+                base_width = float(width_lo) + (float(width_hi) - float(width_lo)) * difficulty
+            progress = float(np.clip(((x0 if progress_x is None else progress_x) - COURSE_LEAD_IN_END)
+                                     / (COURSE_FEATURE_END - COURSE_LEAD_IN_END), 0.0, 1.0))
+            band_lo = GAP_WIDTH_MIN if width_lo is None else float(width_lo)
+            band_hi = GAP_LONG_WIDTH_MAX if width_hi is None else float(width_hi)
+            width = float(np.clip(base_width * (0.85 + 0.30 * progress), band_lo, band_hi))
+            # The floor sits deep enough that standing in the trench is
+            # impossible and a foot below the lip trips the fell-into-gap
+            # termination, so the route cannot be cheated by walking through
+            # the void and climbing out.
+            depth = ((GAP_FLOOR_DEPTH if depth_floor is None else float(depth_floor))
+                   + GAP_DEPTH_SPAN * difficulty + 0.10 * progress)
+            drop = 0.0 if depth_floor is not None else depth - GAP_FLOOR_DEPTH
+            lip = 0.05
+            x1 = x0 + width
+            x2 = x1 + lip
+            x3 = x2 + pad  # landing pad before the next feature
+            gap_widths.append(width)
+            gap_drops.append(drop)
+            blocks.append(
+                {
+                    "kind": "gap",
+                    "start": float(x0),
+                    "end": float(x3),
+                    "void_end": float(x2),
+                    "width": width,
+                    "drop": drop,
+                    "depth": depth,
+                    "rhythm": bool(rhythm),
+                    "jump_required": bool(width > GAP_JUMP_WIDTH_M),
+                }
+            )
+            return x3
+
+        # Every tile opens with one guarantee block of each feature kind, so the
+--- LONG GAP CALL SITE
+                    del gap_widths[n_gapw:]
+                shift_stage(n_pieces, n_blocks, (0.5, 1.0, 1.5)[section_index])
+            n_pieces, n_blocks = len(pieces), len(blocks)
+            unshifted_gap_cursor = cursor
+            cursor += junction_buffer
+            for _ in range(3):
+                if not in_slice(cursor):
+                    # Fully outside the slice: advance on flat ground, build
+                    # nothing (stub gaps polluted the metadata).
+                    cursor += 0.74
+                    continue
+                cursor = gap_block(cursor, width_lo=GAP_LONG_WIDTH_MIN,
+                                   width_hi=GAP_LONG_WIDTH_MAX, rhythm=True,
+                                   depth_floor=all_void_depth_floor,
+                                   progress_x=unshifted_gap_cursor if junction_buffer else None)
+                if junction_buffer:
+                    unshifted_gap_cursor = ((unshifted_gap_cursor + gap_widths[-1])
+                                            + 0.05 + GAP_LANDING_PAD_M)
+            shift_stage(n_pieces, n_blocks, 2.8)
+            # Preserve tyres on both sides of the late, narrower staircase.
+            # The shorter first band reserves 5.9 m for 16 narrow treads and a
+            # landing without moving any obstacle into the finish strip.
+            if slice_range is None or (cursor - 3.0 < slice_range[1]
+                                       and cursor - 3.0 + 7.0 >= slice_range[0]):
+                n_pieces, n_blocks = len(pieces), len(blocks)
+                cursor = mixed_tires(cursor, middle_tire_rows)
+                shift_stage(n_pieces, n_blocks, 3.3)
+                n_pieces, n_blocks = len(pieces), len(blocks)
+                high_scale = {"combined_soft22": 0.5,
+                              "combined_soft23": 0.75}.get(orig_kind, 1.0)
+                cursor = stairs_block(cursor, steps=8, kind="final_stairs",
+                                      tread_range=(0.35, 0.35),
+                                      landing_range=(0.30, 0.30),
+                                      riser_height=shared_riser,
+                                      high_step_rise=0.17 * high_scale)
+                shift_stage(n_pieces, n_blocks, 3.8)
+            else:
+                # Fully outside: advance on flat ground by the same span.
+                cursor += middle_tire_rows * 0.74 + 6.14
+            # The goal starts at x=33.10.  Budget the final rows to x=33.05:
+            # the last ring ends another 0.07 m earlier than the row envelope.
+            # The older 32.90 row budget excluded a valid third row for some
+            # four-rank terrain seeds, despite every ring remaining before goal.
+            finishing_tire_end = FEATURE_STOP + 0.05
+            rows = int((finishing_tire_end - cursor + 1e-9) // TIRE_PITCH)
+            # The opt-in junction diagnostic ends after the long gaps; only
+--- READ2_END

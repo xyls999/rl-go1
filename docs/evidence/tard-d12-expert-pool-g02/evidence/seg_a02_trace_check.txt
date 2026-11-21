@@ -1,0 +1,9 @@
+SCOPE patched workspace: absolute segment spawn + locomotion-branch slice goal
+traces_seg_a02\entrance rows= 16 x_min=  2.52 x_med=  3.65 x_max=  3.66 success= 11
+traces_seg_a02\highstairs rows= 16 x_min= 23.73 x_med= 23.74 x_max= 24.17 success=  0
+traces_seg_a02\junction rows= 19 x_min= 15.23 x_med= 15.46 x_max= 17.78 success=  2
+traces_seg_a02\long rows= 22 x_min= 16.03 x_med= 16.15 x_max= 16.92 success=  0
+traces_seg_a02\midstairs rows= 18 x_min= 12.31 x_med= 14.15 x_max= 15.04 success=  4
+traces_seg_a02\slopes rows= 29 x_min=  7.23 x_med=  7.39 x_max= 11.64 success= 13
+traces_seg_a02\tire_b12 rows= 16 x_min= 33.88 x_med= 33.88 x_max= 33.89 success= 16
+traces_seg_a02\tire_b3 rows= 16 x_min=  6.63 x_med=  6.63 x_max=  6.64 success= 16

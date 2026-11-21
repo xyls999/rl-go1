@@ -1,0 +1,14 @@
+entrance (B0-B2 small gaps)          episodes=512 completion_rate=1.0 success_rate=1.0 fallen_rate=0.0 timeout_rate=0.0 terrain=lp_acrl
+                                     file=evaluate_stage1_2026-10-27_10-24-43_gate-2026-10-27_go1-v110t-combined_part_entrance-s01-p1-d1.json
+tire (B3/B10/B12)                    NO_GATE_REPORT
+slopes (B4-B5)                       episodes=512 completion_rate=1.0 success_rate=1.0 fallen_rate=0.0 timeout_rate=0.0 terrain=lp_acrl
+                                     file=evaluate_stage1_2026-10-27_10-54-49_gate-2026-10-27_go1-v110t-combined_part_slopes-s01-p1-d1.json
+midstairs (B6 three steps)           episodes=512 completion_rate=1.0 success_rate=1.0 fallen_rate=0.0 timeout_rate=0.0 terrain=lp_acrl
+                                     file=evaluate_stage1_2026-10-27_11-31-52_gate-2026-10-27_go1-v110t-combined_part_midstairs-s01-p1-d1.json
+junction (B7 void)                   NO_GATE_REPORT
+long (B7-B9 voids, v19p4)            episodes=512 completion_rate=0.970873786407767 success_rate=0.970873786407767 fallen_rate=0.02912621359223301 timeout_rate=0.0 terrain=lp_acrl
+                                     file=evaluate_stage1_2026-10-17_16-55-56_2026-10-17_go1-v19p4-long-teacher-s01-p1-d1-gate512.json
+highstairs (B11 eight steps, v110t)  episodes=512 completion_rate=1.0 success_rate=1.0 fallen_rate=0.0 timeout_rate=0.0 terrain=lp_acrl
+                                     file=evaluate_stage1_2026-10-27_09-50-36_gate-2026-10-27_go1-v110t-combined_part_highstairs-s01-p1-d1.json
+highstairs (B11, v82)                NO_GATE_REPORT
+general (v26 triple refine)          NO_GATE_REPORT

@@ -1,0 +1,22 @@
+PER-TEACHER SEGMENT TEST on the simplified course (each teacher alone, 32 envs, 90 s)
+success = reached that segment's exit; no teacher pool, no relay, no student
+
+| teacher | segment | goal (m) | zero entry speed | with entry speed 0.35-0.8 |
+|---|---|---|---|---|
+| entrance | B0-B2 small gaps | 3.645 | 0.625 | 0.075 |
+| tire | B3 tire field | 6.625 | 0.969 | 0.396 |
+| slopes | B4-B5 slopes | 11.628 | 0.906 | 0.906 |
+| midstairs | B6 stairs x3 | 15.020 | 0.500 | 0.563 |
+| junction | B7 jump gap | 17.631 | 0.091 | 0.119 |
+| long | B7-B9 jump gaps | 20.258 | 0.093 | 0.143 |
+| highstairs | B11 stairs x8 | 29.878 | 0.000 | 0.143 |
+| general | B12 final tire | 34.098 | 1.000 | 1.000 |
+
+READ
+1. Injected entry speed (0.35-0.8 m/s) hurts specialists: entrance 0.625 -> 0.075,
+   tire 0.969 -> 0.396. It is useful as training augmentation, not as a measurement.
+2. With the plain reset, five of eight segments are covered: tire 0.97, slopes 0.91,
+   final tire 1.00, entrance 0.63, mid stairs 0.50.
+3. Three segments fail: jump gaps 0.091 / 0.093 and the eight-step final staircase 0.000.
+   These are exactly the two features the human authorised simplifying, and the final
+   staircase still has 8 risers even though its tall step is now 0.12 m.

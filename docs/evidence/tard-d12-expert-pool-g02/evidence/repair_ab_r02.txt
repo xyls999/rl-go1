@@ -1,0 +1,3 @@
+repair_ab_a01/off eps 12 med 3.21 max 18.24 fall 11 c16.3 1 c20.3 0
+repair_ab_a02/on eps 18 med 16.23 max 21.72 fall 15 c16.3 9 c20.3 1
+repair_ab_a05/on eps 19 med 16.96 max 18.4 fall 17 c16.3 11 c20.3 0

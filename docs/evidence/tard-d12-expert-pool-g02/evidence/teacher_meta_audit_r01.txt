@@ -1,0 +1,60 @@
+LOCK_ACQUIRED
+== 2026-10-27_go1-v110t-combined_part_entrance-s01-p1-d1
+   speed_range [0.35, 0.8] | course_difficulty [0.0, 0.6] | reward_variant prelaunch_v19 | contract stage1
+== 2026-10-16_go1-v15-tire-teacher-s01-p1-d1
+   speed_range [0.35, 0.8] | course_difficulty [0.0, 0.6] | reward_variant legacy | contract stage1
+== 2026-10-27_go1-v110t-combined_part_slopes-s01-p1-d1
+   speed_range [0.35, 0.8] | course_difficulty [0.0, 0.6] | reward_variant prelaunch_v19 | contract stage1
+== 2026-10-27_go1-v110t-combined_part_midstairs-s01-p1-d1
+   speed_range [0.35, 0.8] | course_difficulty [0.0, 0.6] | reward_variant prelaunch_v19 | contract stage1
+== 2026-10-19_go1-v116-junction-s01-p1-d1
+   speed_range [0.35, 0.8] | course_difficulty [0.0, 0.6] | reward_variant prelaunch_v19+combined | contract stage1
+== 2026-10-17_15-32-19_2026-10-17_go1-v19p4-long-teacher-s01-p1-d1
+   speed_range [0.35, 0.8] | course_difficulty [0.0, 0.6] | reward_variant prelaunch_v19 | contract stage1
+== go1-v1333-longgap-simple-reward-warmstart900-a06-r03
+   speed_range [0.35, 0.8] | course_difficulty [0.0, 0.6] | reward_variant prelaunch_v19 | contract stage1
+== 2026-10-27_go1-v110t-combined_part_highstairs-s01-p1-d1
+   speed_range [0.35, 0.8] | course_difficulty [0.0, 0.6] | reward_variant prelaunch_v19 | contract stage1
+--- SPEED RESOLUTION CODE
+11:def resolve_speed_band(speed_min: float | None, speed_max: float | None,
+12-                       default_speed: float, plan_path: str | None,
+13-                       max_speed: float) -> tuple[float, float]:
+14-    """A task plan's sampler limits are also the runtime's effective limits."""
+15-    planned = None
+16-    if plan_path:
+17-        plan = json.loads(Path(plan_path).read_text(encoding="utf-8"))
+18-        if "speed_min" not in plan or "speed_max" not in plan:
+19-            raise ValueError("task plan must declare both speed limits")
+20-        planned = (float(plan["speed_min"]), float(plan["speed_max"]))
+21-        if (speed_min is not None and not math.isclose(float(speed_min), planned[0], abs_tol=1e-9)
+22-                or speed_max is not None and not math.isclose(float(speed_max), planned[1], abs_tol=1e-9)):
+23-            raise ValueError("explicit speed limits disagree with plan speed limits")
+24-    low = float(speed_min if speed_min is not None else planned[0] if planned else default_speed)
+25-    high = float(speed_max if speed_max is not None else planned[1] if planned else default_speed)
+26-    if not (math.isfinite(low) and math.isfinite(high) and 0 < low <= high <= max_speed):
+27-        raise ValueError("invalid Stage-1 speed band")
+28-    return low, high
+29-
+--- COURSE SPEED SCALE
+710:        scale = self._course_speed_scale()
+711-        desired[:, 1] *= scale
+712-        desired[:, 0] = bounded_observable_command(
+713-            desired[:, 0], scale, self.env.cfg.hier_speed_min,
+714-            self.env.cfg.hier_speed_max,
+715-        )
+716-        return desired
+717-
+718:    def _course_speed_scale(self):
+719-        """Return a smooth speed cap while the ground ahead drops away.
+720-
+721-        The direction stays the fixed world-forward direction; only the commanded
+722-        magnitude is reduced. The gate reads the height scan instead of hard-coded
+723-        course positions, so it follows any course layout: the scan points in
+724-        front of the robot are compared with the ground under it.
+725-        """
+726-        if getattr(self.env.cfg, "hier_terrain", "") != "course":
+727-            return torch.ones(self.num_envs, device=self.device)
+728-        _, valid, points = self._height_geometry()
+729-        root = self.robot.data.root_link_pos_w
+730-        forward = points[..., 0] - root[:, None, 0]
+--- META_END

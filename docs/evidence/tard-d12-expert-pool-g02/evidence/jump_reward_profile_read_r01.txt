@@ -1,0 +1,45 @@
+LOCK_ACQUIRED
+--- JUMP PROFILE EXISTS
+-rw-rw-r-- 1 abc abc 5634 Oct  4 10:54 /config/Desktop/sim/reports/diagnostics/tard_g02_workspace/configs/rewards_stage1_jump_v1.toml
+--- JUMP-RELATED SECTIONS
+10:[track_linear_velocity]
+11:weight = 1.00
+14:[track_yaw_velocity]
+15:weight = 0.50
+18:[forward_velocity]
+19:weight = 0.65
+23:[forward_progress]
+24:weight = 1.20
+27:[goal_closeness]
+28:weight = 0.20
+31:[course_checkpoint]
+34:weight = 6.0
+39:[goal_reached]
+40:weight = 80.0
+45:[straight_line]
+46:weight = 1.00
+49:[velocity_direction]
+50:weight = 1.50
+54:[cross_track_l2]
+55:weight = -1.50
+60:[heading_alignment]
+61:weight = 0.60
+64:[upright]
+66:weight = 0.20
+68:[phase_contact]
+69:weight = 0.0
+78:[phase_clearance]
+79:weight = 0.0
+84:[base_height]
+85:weight = 0.60
+91:[foot_load_balance]
+93:weight = -0.10
+100:[trot_gait]
+101:weight = 0.0
+107:[foot_clearance]
+110:weight = 0.08
+118:[small_steps]
+119:weight = 0.0
+124:[step_frequency]
+125:weight = 0.0
+--- READ_END

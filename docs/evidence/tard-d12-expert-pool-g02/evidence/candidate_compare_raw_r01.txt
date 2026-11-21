@@ -1,0 +1,29 @@
+=== CASE vo_a06r03 seg=long dir=go1-v1333-longgap-simple-reward-warmstart900-a06-r03 ckpt=model_899.pt
+RESULT vo_a06r03 seg=long dir=go1-v1333-longgap-simple-reward-warmstart900-a06-r03 success=0.0 fallen=1.0 gap=0.0 episodes=24
+=== CASE vo_a05 seg=long dir=go1-v1333-longgap-objective-aligned-warmstart900-a05 ckpt=model_899.pt
+RESULT vo_a05 seg=long dir=go1-v1333-longgap-objective-aligned-warmstart900-a05 success=0.0 fallen=1.0 gap=0.0 episodes=24
+=== CASE vo_a04 seg=long dir=go1-v1333-longgap-air-distance-warmstart900-a04 ckpt=model_899.pt
+RESULT vo_a04 seg=long dir=go1-v1333-longgap-air-distance-warmstart900-a04 success=0.0 fallen=1.0 gap=0.0 episodes=24
+=== CASE vo_v46 seg=long dir=2026-10-19_go1-v46-long-continuation-s01-p1-d1 ckpt=model_1999.pt
+RESULT vo_v46 seg=long dir=2026-10-19_go1-v46-long-continuation-s01-p1-d1 success=0.14285714285714285 fallen=0.7428571428571429 gap=0.20833333333333334 episodes=24
+=== CASE vo_v1327 seg=long dir=go1-v1327-safe-gap-cross-scratch-s01-p1-d1 ckpt=model_649.pt
+RESULT vo_v1327 seg=long dir=go1-v1327-safe-gap-cross-scratch-s01-p1-d1 success=0.0 fallen=1.0 gap=0.0 episodes=24
+=== CASE vo_v1331 seg=long dir=go1-v1331-speed-gap-reward-s01-p1-d1 ckpt=model_649.pt
+RESULT vo_v1331 seg=long dir=go1-v1331-speed-gap-reward-s01-p1-d1 success=0.0 fallen=0.9142857142857143 gap=0.25 episodes=24
+=== CASE vo_v129long seg=long dir=2026-10-29_go1-v129-long-mixed-segment-cont-s01-p1-d1 ckpt=model_299.pt
+RESULT vo_v129long seg=long dir=2026-10-29_go1-v129-long-mixed-segment-cont-s01-p1-d1 success=0.09090909090909091 fallen=0.8787878787878788 gap=0.20833333333333334 episodes=24
+=== CASE vo_v131long seg=long dir=go1-v131-long-landingstability-s01-p1-d1 ckpt=model_299.pt
+RESULT vo_v131long seg=long dir=go1-v131-long-landingstability-s01-p1-d1 success=0.09090909090909091 fallen=0.9090909090909091 gap=0.08333333333333333 episodes=24
+=== CASE ju_v129 seg=junction dir=2026-10-29_go1-v129-junction-mixed-segment-cont-s01-p1-d1 ckpt=model_299.pt
+RESULT ju_v129 seg=junction dir=2026-10-29_go1-v129-junction-mixed-segment-cont-s01-p1-d1 success=0.0625 fallen=0.875 gap=0.16666666666666666 episodes=24
+=== CASE ju_v131 seg=junction dir=go1-v131-junction-landingstability-s01-p1-d1 ckpt=model_299.pt
+RESULT ju_v131 seg=junction dir=go1-v131-junction-landingstability-s01-p1-d1 success=0.0625 fallen=0.84375 gap=0.125 episodes=24
+=== CASE st_v82 seg=highstairs dir=2026-10-19_go1-v82-highstairs-s01-p1-d1 ckpt=model_399.pt
+RESULT st_v82 seg=highstairs dir=2026-10-19_go1-v82-highstairs-s01-p1-d1 success=0.0 fallen=1.0 gap=0.0 episodes=24
+=== CASE st_v129 seg=highstairs dir=2026-10-29_go1-v129-highstairs-mixed-segment-cont-s01-p1-d1 ckpt=model_299.pt
+RESULT st_v129 seg=highstairs dir=2026-10-29_go1-v129-highstairs-mixed-segment-cont-s01-p1-d1 success=0.0 fallen=1.0 gap=0.0 episodes=24
+=== CASE st_v125a seg=highstairs dir=2026-10-19_go1-v125a-stairs-s01-p1-d1 ckpt=model_249.pt
+RESULT st_v125a seg=highstairs dir=2026-10-19_go1-v125a-stairs-s01-p1-d1 success=0.0 fallen=1.0 gap=0.0 episodes=24
+=== CASE st_v78a seg=highstairs dir=2026-10-19_go1-v78a-stairs-a-s01-p1-d1 ckpt=model_299.pt
+RESULT st_v78a seg=highstairs dir=2026-10-19_go1-v78a-stairs-a-s01-p1-d1 success=0.0 fallen=1.0 gap=0.0 episodes=24
+=== COMPARE_DONE

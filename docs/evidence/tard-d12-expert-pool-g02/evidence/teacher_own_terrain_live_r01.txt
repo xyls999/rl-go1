@@ -1,0 +1,8 @@
+entrance         combined_part_entrance     eps= 4 steps_med=1250 x_med= 12.28 x_max= 12.45 fallen=0
+tire             tire_field                 eps= 4 steps_med=1250 x_med= 12.07 x_max= 12.33 fallen=0
+slopes           combined_part_slopes       eps= 4 steps_med=1250 x_med= 12.25 x_max= 12.41 fallen=0
+midstairs        combined_part_midstairs    eps= 4 steps_med=1250 x_med= 12.24 x_max= 12.46 fallen=0
+junction         combined_junction          eps= 4 steps_med=1250 x_med= 12.17 x_max= 12.35 fallen=0
+long             gaps_long                  eps= 4 steps_med=1250 x_med= 29.14 x_max= 29.20 fallen=0
+highstairs       combined_part_highstairs   eps= 4 steps_med=1250 x_med= 12.28 x_max= 12.44 fallen=0
+general          combined                   eps= 4 steps_med=1145 x_med= 12.28 x_max= 13.29 fallen=1

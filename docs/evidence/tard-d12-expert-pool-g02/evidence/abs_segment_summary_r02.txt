@@ -1,0 +1,10 @@
+=== SEGMENT_EXIT tire_b12 rc=0
+=== ABS_SWEEP_DONE
+entrance success 0.688 fallen 0.312 gap 0.0 timeout 0.0
+highstairs success 0.0 fallen 1.0 gap 0.0 timeout 0.0
+junction success 0.105 fallen 0.789 gap 0.125 timeout 0.0
+long success 0.0 fallen 0.955 gap 0.125 timeout 0.0
+midstairs success 0.222 fallen 0.778 gap 0.0 timeout 0.0
+slopes success 0.448 fallen 0.552 gap 0.0 timeout 0.0
+tire_b12 success 1.0 fallen 0.0 gap 0.0 timeout 0.0
+tire_b3 success 1.0 fallen 0.0 gap 0.0 timeout 0.0

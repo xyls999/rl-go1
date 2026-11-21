@@ -1,0 +1,15 @@
+PROGRESSIVE CHAIN (train and evaluate from the real spawn x=0), 4-GPU DDP, unchanged course
+
+| target | init | iterations | eval sample | success | median terminal x | max x |
+|---|---|---|---|---|---|---|
+| B3 exit 6.63 | frozen entrance | 250 | 19 | 5 (0.26) | 3.17 | 6.64 |
+| B3 exit 6.63 | start01 | +500 | 20 | 7 (0.35) | 3.17 | 6.64 |
+| B3 exit 6.63 | start02 | +1200 | 20 | 10 (0.50) | 4.96 | 6.64 |
+| B3 exit 6.63 | start03 | +2000 | 18 | 12 (0.67) | 6.64 | 6.64 |
+| B3 exit 6.63 | start04 | +2000 | 18 | 10 (0.56) | 6.63 | 6.64 |
+| B3 exit 6.63 | start05 |   -   | 81 | 31 (0.383) | 3.25 | 6.64 |
+| B6 exit 15.02 | start05 | 2000 | 86 | 16 (0.186) | 9.75 | 15.04 |
+
+READ: 16-18 episode samples overstate the rate (10/18 vs 31/81 for the same weights).
+Extending the goal from 6.63 to 15.02 keeps the expert alive further (median 3.25 -> 9.75 m)
+but lowers the completion rate to 0.186, so the early route is learned but not reliable.

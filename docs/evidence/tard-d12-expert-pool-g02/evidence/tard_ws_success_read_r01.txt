@@ -1,0 +1,95 @@
+LOCK_ACQUIRED
+--- SLICE VARS INIT
+382:        self._slice_spawn = (float(os.environ.get("GO1_SLICE_SPAWN_X", "0"))
+384:        self._slice_goal = (float(os.environ.get("GO1_SLICE_GOAL_X", "33.1"))
+388:        self._slice_anchor = None
+602:                    or self._soft_respawn or self._spawn_list is not None or self._slice_spawn > 0):
+622:                                     or self._slice_spawn > 0),
+629:                        or self._soft_respawn or self._spawn_list is not None or self._slice_spawn > 0
+1848:            if self._slice_spawn > 0.0:
+1849:                reached = local[:, 0] >= self._slice_goal
+2833:        if self._slice_anchor is None:
+2834:            self._slice_anchor = (
+2859:        elif self._slice_spawn > 0.0:
+2866:            anchor = origin + self._slice_anchor[ids]
+2868:                anchor + torch.tensor([self._slice_spawn, 0.0, 0.0], device=self.device),
+--- SUCCESS / REACHED LOGIC
+                                              self.env.scene.terrain.combined_route_blocks,
+                                              goal["half_width"])
+            route_complete = (self._full_relay.stage == 7) & ~self._full_relay.missed
+            from .student_finish import route_requirement
+            route_complete = route_requirement(
+                route_complete, student_only=self._d11_student_only,
+                teachers_enabled=self._v29_pool is not None)
+            reached &= torch.as_tensor(route_complete, device=self.device, dtype=torch.bool) & ~(
+                self._fallen | self._fell_into_gap | self._out_of_bounds)
+        elif self.stage == "locomotion":
+            goal = self.env.cfg.hier_stage1_rewards["goal_reached"]
+            forward = local[:, 0]
+            lateral = local[:, 1]
+            # Distance to the rectangular finish region, not to an artificial
+            # centre point. It is exactly zero everywhere inside the strip.
+            distance = rectangular_region_distance(
+                forward, lateral, goal["start_offset"], goal["end_offset"], goal["half_width"]
+            )
+            reached = distance == 0.0
+        else:
+            distance = torch.linalg.vector_norm(
+                self._goal_world[:, :2] - self.robot.data.root_link_pos_w[:, :2], dim=-1
+            )
+            # Crossing the finish line finishes the task. The line belongs to the
+            # navigation contract because the locomotion contract still describes
+            # the short legacy course, and using it here fired completion right
+            # after the stairs. Overshoot counts and the whole route width is
+            # valid, so no standstill or centre-line alignment is required.
+            nav_rewards = getattr(self.env.cfg, "hier_nav_v2_rewards", None) or {}
+            finish = nav_rewards.get("reach_goal") or self.env.cfg.hier_stage1_rewards["goal_reached"]
+            reached = finish_crossed(
+                local[:, 0], local[:, 1], finish["start_offset"], finish["half_width"]
+            )
+            if self._slice_spawn > 0.0:
+                reached = local[:, 0] >= self._slice_goal
+        if self._full_relay is not None:
+            self._full_relay.record_outcomes(
+                self.current_tick, local[:, 0], local[:, 1], reached,
+                self._fallen, self._fell_into_gap, self._out_of_bounds, self._collision)
+            self._success |= reached
+        else:
+            self._success |= reached & self._goal_valid
+        if self._long_probe is not None and self.current_tick > 0 and self.current_tick % self._LOCOMOTION_TICKS == 0:
+            origins = self.env.scene.env_origins
+            feet = self.robot.data.body_pos_w[:, self._robot_foot_ids]
+            self._long_probe.update(
+                self.current_tick, local[:, 0], self.robot.data.root_lin_vel_w[:, 0],
+                feet[:, :, 0] - origins[:, None, 0],
+                self.contact_sensor.data.net_forces_w[:, self._foot_ids, 2],
+                -self.robot.data.projected_gravity_b[:, 2],
+                self.robot.data.root_lin_vel_w[:, 2],
+                self._fallen | self._collision | self._out_of_bounds | self._fell_into_gap,
+                feet[:, :, 2] - origins[:, None, 2],
+                segment_failure_states=torch.stack((self._fallen, self._fell_into_gap,
+                                                     self._out_of_bounds), dim=-1))
+        return distance
+
+    def _build_locomotion_reward_terms(self):
+        if self.stage != "locomotion":
+            raise RuntimeError("locomotion rewards are unavailable in navigation stage")
+        if self._reward_cache_tick == self.current_tick:
+--- SUCCESS WRITES
+366:        self._success = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
+367:        self._collision = torch.zeros_like(self._success)
+368:        self._fallen = torch.zeros_like(self._success)
+369:        self._out_of_bounds = torch.zeros_like(self._success)
+370:        self._fell_into_gap = torch.zeros_like(self._success)
+1854:            self._success |= reached
+1856:            self._success |= reached & self._goal_valid
+2357:            "goal_reached": self._success.to(actual.dtype),
+2703:                done=failure | self._success,
+2758:        reward = 8.0 * progress + 5.0 * self._success.to(progress.dtype)
+2778:            "success": self._success.clone(),
+2825:                     **self._full_relay.snapshot(i, bool(self._success[i].item()),
+2896:                "success": bool(self._success[env_id].item()),
+2925:                    env_id, bool(self._success[env_id].item()), bool(self._fallen[env_id].item()),
+2933:                    env_id, success=bool(self._success[env_id].item()),
+2967:        for value in (self._success, self._collision, self._fallen, self._out_of_bounds, self._fell_into_gap):
+--- READ_END

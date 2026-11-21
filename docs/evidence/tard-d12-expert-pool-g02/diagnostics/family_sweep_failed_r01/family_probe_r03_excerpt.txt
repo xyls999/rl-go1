@@ -1,0 +1,9 @@
+LOCK_ACQUIRED
+PLAN_OK
+|   87  | loco2_action_rate            |    0.0 |
+...
+2:PLAN_OK
+20:[INFO]: Completed setting up the environment...
+21:EPISODE_TRACE: /tmp/tard_probe/trace.jsonl sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 rows=0
+26:    raise RuntimeError("evaluation produced no velocity samples")
+27:RuntimeError: evaluation produced no velocity samples

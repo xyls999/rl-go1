@@ -1,0 +1,14 @@
+SOURCE segment_entry_a01 traces (patched absolute spawn, 16 envs, goal per segment)
+NOTE: rows are per-episode records, not per-step; course_x is the terminal x of that episode.
+traces_abs\entrance rows= 18 x_min=  2.46 x_med=  2.57 x_max= 14.64 success=  0 flags={'fallen': 18, 'fell_into_gap': 1}
+traces_abs\highstairs rows= 16 x_min= 23.73 x_med= 23.74 x_max= 24.17 success=  0 flags={'fallen': 16, 'collision': 16}
+traces_abs\junction rows= 17 x_min= 15.23 x_med= 15.39 x_max= 15.91 success=  0 flags={'fallen': 15, 'collision': 1, 'fell_into_gap': 2}
+traces_abs\long rows= 22 x_min= 16.03 x_med= 16.15 x_max= 16.92 success=  0 flags={'fallen': 21, 'fell_into_gap': 2}
+traces_abs\midstairs rows= 16 x_min= 12.31 x_med= 13.96 x_max= 14.66 success=  0 flags={'fallen': 16}
+traces_abs\slopes rows= 22 x_min=  7.23 x_med=  7.23 x_max= 14.15 success=  0 flags={'fallen': 22, 'collision': 14}
+traces_abs\tire_b12 rows= 16 x_min= 33.10 x_med= 33.10 x_max= 33.11 success= 16 flags={}
+traces_abs\tire_b3 rows= 15 x_min=  9.62 x_med= 13.93 x_max= 14.60 success=  0 flags={'fallen': 15}
+
+OBSERVATION tire_b12 reports success=16 with terminal x=33.10, but the requested slice goal was 33.88.
+That is the course finish offset 33.1 from simple_reward.toml, so the slice-goal override did not
+govern these records. Segment acceptance is therefore NOT yet validated by this run.

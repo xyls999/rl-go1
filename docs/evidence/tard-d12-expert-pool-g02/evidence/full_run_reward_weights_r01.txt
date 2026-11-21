@@ -1,0 +1,4 @@
+forward_progress                   weight=4
+goal_reached                       weight=200
+fallen                             weight=-12
+out_of_bounds                      weight=-12

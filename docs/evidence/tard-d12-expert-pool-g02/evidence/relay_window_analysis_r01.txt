@@ -1,0 +1,10 @@
+records 19
+course_x min/med/max 2.41 3.25 20.63
+success 0 fallen 19 steps median 232
+stage_names ['entrance', 'tire', 'slopes', 'junction', 'long', 'tire', 'highstairs', 'tire']
+stage0 entrance    reached= 19/19
+stage1 tire        reached=  8/19
+stage2 slopes      reached=  8/19
+stage3 junction    reached=  7/19
+stage4 long        reached=  6/19
+terminal bins {'0-5': 11, '10-15': 2, '15-20': 5, '20-25': 1}

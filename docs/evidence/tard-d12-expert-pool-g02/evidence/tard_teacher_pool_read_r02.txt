@@ -1,0 +1,110 @@
+LOCK_ACQUIRED
+                raise ValueError(f"brake families absent from the task plan: {sorted(unknown)}")
+            self._v23_tire_mask = torch.tensor(
+                [str(name) in brake_families for name in families],
+                dtype=torch.bool, device=self.device)
+        # Multi-teacher DAgger (Stage-B/C): frozen teachers act on the same
+        # deployment observation; only this scheduler sees family/segment truth.
+        self._v29_pool = None
+        self._v128_filter = False
+        self._v128_progress = None
+        self._v128_last_teacher = None
+        if os.environ.get("GO1_V29_TEACHER_DISTILL") == "1":
+            if self._jump_policy is not None or self._base_policy is not None:
+                raise ValueError("teacher distillation cannot share the gate with leap policies")
+            if families is None:
+                raise ValueError("teacher distillation requires a terrain task plan")
+            from ..checkpoints import load_actor
+            spec_path = os.environ.get("GO1_V29_TEACHERS", "")
+            if not spec_path:
+                raise ValueError("GO1_V29_TEACHERS must name the teacher mapping json")
+            entries = json.loads(Path(spec_path).read_text(encoding="utf-8"))
+            if not isinstance(entries, dict) or not entries:
+                raise ValueError("teacher mapping must be a non-empty object")
+            if self._a06_observation_d08:
+                from .a06_observation_d08 import validate_model
+                long_spec = entries.get("long")
+                if isinstance(long_spec, dict):
+                    if long_spec.get("priv"):
+                        raise ValueError("A06 long teacher cannot use privileged inputs")
+                    long_spec = long_spec.get("path")
+                if not isinstance(long_spec, str):
+                    raise ValueError("A06 long teacher checkpoint is missing")
+                validate_model(long_spec)
+            actors = {}
+            priv_names = set()
+            for name, spec in entries.items():
+                if isinstance(spec, dict):
+                    actors[str(name)] = load_actor(str(spec["path"]), "locomotion",
+                                                   device=self.device)
+                    if bool(spec.get("priv")):
+                        priv_names.add(str(name))
+                else:
+                    actors[str(name)] = load_actor(str(spec), "locomotion",
+                                                   device=self.device)
+            self._v29_priv_names = priv_names
+            for required in ("general", "tire", "long"):
+                if required not in actors:
+                    raise ValueError(f"teacher mapping lacks {required}")
+            self._v29_pool = TeacherPool(actors, self.num_envs, self.device)
+            self._v29_eps = float(os.environ.get("GO1_V29_EPS", "0.5"))
+            if not 0.0 <= self._v29_eps <= 1.0:
+                raise ValueError("GO1_V29_EPS must be in [0, 1]")
+            self._v29_families = [str(name) for name in families]
+            self._v29_segments_cpu = env.scene.terrain.mixed_reward_segments.detach().cpu()
+            self._v128_filter = os.environ.get("GO1_V128_FILTER_OBS") == "1"
+            if self._v128_filter:
+                if os.environ.get("GO1_V29_PART_ROUTING") != "1" or os.environ.get("GO1_V29_FILTER_OBS") == "1":
+--- A06 GUARD REGION
+                self._next_teacher_steps = torch.zeros(self.num_envs, dtype=torch.long)
+            self._v29_teacher_mean = torch.zeros(self.num_envs, 12, device=self.device)
+            self._v29_teacher_valid = torch.zeros(self.num_envs, dtype=torch.bool,
+                                                  device=self.device)
+        self._long_probe = None
+        probe_mode = os.environ.get("GO1_LONG_PROBE_MODE")
+        if probe_mode is not None:
+            if (self.stage != "locomotion" or self._v128_progress is None
+                    or self._v128_progress.stage != 3 or self._v128_candidates != ("long",)
+                    or self._soft_respawn or self._spawn_list is not None or self._slice_spawn > 0):
+                raise ValueError("long probe requires stage-3 long-only teacher sweep without alternate resets")
+            from .long_probe_d05 import LongProbe
+            self._long_probe = LongProbe(probe_mode, self._v128_blocks,
+                                         env.scene.terrain.all_gap_segments,
+                                         a06_telemetry=self._a06_observation_d08)
+        if self._full_relay_enabled:
+            from .full_relay_d10 import TEACHERS
+            if self._d11_student_only:
+                from .student_finish import validate_student_full_relay
+                validate_student_full_relay(
+                    full_course=self._full_relay is not None,
+                    teacher_pool=self._v29_pool is not None,
+                    a06_teacher_observation=self._a06_observation_d08,
+                    filtered_teacher_route=self._v128_filter,
+                    probe=self._long_probe is not None,
+                    sweep=self._v128_progress is not None,
+                    multires_scan=self._multires_scan,
+                    alternate_reset=(os.environ.get("GO1_SLICE_TRAIN") == "1"
+                                     or self._soft_respawn or self._spawn_list is not None
+                                     or self._slice_spawn > 0),
+                )
+            else:
+                if (not self._a06_observation_d08 or self._v29_pool is None
+                        or not self._v128_filter or self._v29_eps != 1.0
+                        or self._v128_progress is not None or self._long_probe is not None
+                        or self._multires_scan or os.environ.get("GO1_SLICE_TRAIN") == "1"
+                        or self._soft_respawn or self._spawn_list is not None or self._slice_spawn > 0
+                        or any(f != "combined" for f in self._v29_families)):
+                    raise ValueError("D10 requires A06, all-combined teacher-only route without probe, sweep or alternate reset")
+                if set(TEACHERS) - set(self._v29_pool.names):
+                    raise ValueError("D10 requires every route teacher")
+            if self._v29_pool is not None:
+                for actor in self._v29_pool.actors.values():
+                    actor.eval()
+                    for parameter in actor.parameters():
+                        parameter.requires_grad_(False)
+            if self._locomotion_policy is not None:
+                self._locomotion_policy.eval()
+                for parameter in self._locomotion_policy.parameters():
+                    parameter.requires_grad_(False)
+            self._v128_last_teacher = [None] * self.num_envs
+--- READ2_END

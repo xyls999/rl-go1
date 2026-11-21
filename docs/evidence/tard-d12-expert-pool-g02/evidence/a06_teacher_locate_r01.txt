@@ -1,0 +1,49 @@
+LOCK_ACQUIRED
+--- A06 VALIDATE_MODEL RULE
+"""A06 training sensor packing for the long teacher, not student input."""
+import hashlib
+import json
+import math
+from pathlib import Path
+import torch
+
+if __package__:
+    from .gap_sensitivity_v1333 import GAP_DESCRIPTOR_INDICES, scan_gap_geometry, encode_gap_descriptor, pack_gap_sensitive_terrain
+else:
+    from gap_sensitivity_v1333 import GAP_DESCRIPTOR_INDICES, scan_gap_geometry, encode_gap_descriptor, pack_gap_sensitive_terrain
+
+
+def validate_model(path):
+    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    if digest != '0274190ee0fde773c1ea9a747c9225e7d948d617da0e10455d1fe89379702dfd':
+        raise ValueError('A06 D08 requires the verified A06 R03 model_899 checkpoint')
+
+
+def validate_profile(coarse, fine, edge, actor_dim):
+    """Reject configurations whose physical lattices differ from A06 training."""
+    profile_path = Path(__file__).with_name('observation_profile_a06_d08.json')
+    if hashlib.sha256(profile_path.read_bytes()).hexdigest() != '6f17c8fa08e8335070c59e74b5164e35c61b41df2f38c725bdfa765fcd5ed52f':
+        raise ValueError('A06 training profile checksum mismatch')
+    profile = json.loads(profile_path.read_text(encoding='utf-8'))
+    if profile['actor_observation_dim'] != actor_dim:
+        raise ValueError('A06 actor profile dimension mismatch')
+    for sensor, resolution, size, offset in (
+        (coarse, .1, (1.5, 3.1), 1.05),
+        (fine, .05, (.75, 1.15), .55),
+        (edge, .025, (1.2, .1), .7),
+    ):
+        p, o = sensor.cfg.pattern_cfg, sensor.cfg.offset.pos
+        if (p.ordering != 'yx' or not math.isclose(float(p.resolution), resolution, abs_tol=1e-8)
+                or len(p.size) != 2 or any(not math.isclose(float(a), b, abs_tol=1e-8) for a, b in zip(p.size, size))
+                or len(o) != 3 or any(not math.isclose(float(a), b, abs_tol=1e-8) for a, b in zip(o, (offset, 0., 20.)))
+                or sensor.cfg.mesh_prim_paths != ['/World/ground/terrain']
+                or not math.isclose(float(sensor.cfg.update_period), .02, abs_tol=1e-8)):
+            raise ValueError('A06 scanner profile mismatch')
+    if actor_dim != 1073:
+--- CANDIDATE CHECKPOINTS
+/config/Desktop/sim/checkpoints/stage1/go1-v1333-longgap-simple-reward-warmstart900-a06-r02
+/config/Desktop/sim/checkpoints/stage1/go1-v1333-longgap-simple-reward-warmstart900-a06-r03
+--- model_899 in a06 dirs
+/config/Desktop/sim/checkpoints/stage1/go1-v1333-longgap-simple-reward-warmstart900-a06-r03/model_899.pt
+/config/Desktop/sim/checkpoints/stage1/go1-v1333-longgap-simple-reward-warmstart900-a06-r02/model_899.pt
+--- LOCATE_END

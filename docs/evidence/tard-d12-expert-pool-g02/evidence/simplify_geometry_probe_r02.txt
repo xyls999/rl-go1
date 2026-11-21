@@ -1,0 +1,28 @@
+LOCK_ACQUIRED
+FIXED
+   796             # Simplified course: shrink the void. The band floor must not undo
+   797             # the scale: the long-gap band starts at GAP_LONG_WIDTH_MIN (0.29),
+   798             # so clipping to it would erase the reduction.
+   799             scale = _simplify_gap_scale()
+   800             if scale != 1.0:
+   801                 scaled = width * scale
+   802                 width = float(np.clip(scaled, min(band_lo, scaled), band_hi))
+   803             # The floor sits deep enough that standing in the trench is
+SHOWN
+SIMPLIFY_FLAG 1
+BLOCK_COUNT 13
+BLOCK 00 gap width=0.0449 jump_required=False start=4.300
+BLOCK 01 gap width=0.0449 jump_required=False start=5.045
+BLOCK 02 gap width=0.0451 jump_required=False start=5.790
+BLOCK 03 tire_field start=7.035 end=9.515
+BLOCK 04 slope start=10.015 end=12.314
+BLOCK 05 slope start=12.314 end=14.517
+BLOCK 06 stairs start=15.017 end=17.910
+BLOCK 07 gap width=0.1604 jump_required=False start=19.210
+BLOCK 08 gap width=0.1626 jump_required=False start=20.520
+BLOCK 09 gap width=0.1648 jump_required=False start=21.833
+BLOCK 10 tire_field start=23.647 end=26.127
+BLOCK 11 final_stairs max_riser=0.1200 risers=[0.048, 0.048, 0.12, 0.048, 0.048, 0.048, 0.048, 0.048]
+BLOCK 12 tire_field start=33.267 end=36.987
+ROUTE_BOUNDS [[1.2999999523162842, 2.0450000762939453], [2.0450000762939453, 2.7899999618530273], [2.7899999618530273, 3.5350000858306885], [4.034999847412109, 6.514999866485596], [7.014999866485596, 9.314000129699707], [9.314000129699707, 11.517000198364258], [12.017000198364258, 14.90999984741211], [16.209999084472656, 17.520000457763672], [17.520000457763672, 18.83300018310547], [18.83300018310547, 20.14699935913086], [20.64699935913086, 23.12700080871582], [23.62700080871582, 29.767000198364258], [30.267000198364258, 33.98699951171875]]
+DONE

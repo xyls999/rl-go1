@@ -1,0 +1,19 @@
+SCOPE repair arm (free top-2 mixing), no slice spawn, 6 envs x 90 s
+void = 16.52-16.68; landing pad to 17.83; second void at 17.76
+
+ep          x_max crossed  dA_land  sup_land pitch_end    outcome
+0/1        16.87    True    0.445      0.87      13.7      other
+0/2         1.53   False      nan       nan       7.5      other
+0/3         4.19   False      nan       nan      -3.1      other
+1/1        22.15    True    0.453      2.25       8.4      other
+2/1         3.30   False      nan       nan     -25.1      other
+2/2        20.03    True    0.418      2.50       5.0      other
+3/1        22.49    True    0.407      2.45       9.0      other
+4/1        22.51    True    0.421      2.63       4.3      other
+5/1        16.70    True    0.395      0.10      15.2      other
+5/2         1.42   False      nan       nan      40.2      other
+5/3         4.49   False      nan       nan       6.7      other
+
+episodes crossing the first void: 6/11
+mean action churn on the landing pad: 0.423 per joint per step
+mean support count on the landing pad: 1.80 / 4

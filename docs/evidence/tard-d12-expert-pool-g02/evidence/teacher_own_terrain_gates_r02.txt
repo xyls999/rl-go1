@@ -1,0 +1,5 @@
+tire (v15)           eps=128 completion=0.9612403100775194 success=0.9612403100775194 fallen=0.03875968992248062 timeout=0.0
+junction (v116)      eps=512 completion=1.0 success=1.0 fallen=0.0 timeout=0.0
+highstairs (v82)     eps=512 completion=1.0 success=1.0 fallen=0.0 timeout=0.0
+general (v26)        eps=512 completion=0.9320557491289199 success=0.9320557491289199 fallen=0.06620209059233449 timeout=0.001953125
+highstairs (v129)    eps=512 completion=0.998046875 success=0.998046875 fallen=0.001953125 timeout=0.0

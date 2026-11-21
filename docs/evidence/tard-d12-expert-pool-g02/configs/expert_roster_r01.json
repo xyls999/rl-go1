@@ -1,0 +1,114 @@
+{
+  "schema": "tard-d12-expert-roster-v1",
+  "note": "Route blocks are course-local x in metres from the locked D12 geometry probe. Every expert must use 12-dim joint actions, action scale 0.25, the shared PD gains and 50 Hz control, and expose a 32-dim terrain latent z = LayerNorm(encoder(geometry)).",
+  "shared_contract": {
+    "action_dim": 12,
+    "action_scale": 0.25,
+    "control_hz": 50,
+    "physics_hz": 200,
+    "latent_dim": 32,
+    "actor_input": 1073,
+    "critic_input": 1080,
+    "policy_variant": "map_attn_v3",
+    "latent_source": "actor.encoder.2 output, LayerNorm applied by the oracle wrapper"
+  },
+  "route_blocks": [
+    {"id": "B0", "kind": "gap", "x": [1.30, 2.08], "expert": "smallgap"},
+    {"id": "B1", "kind": "gap", "x": [2.08, 2.86], "expert": "smallgap"},
+    {"id": "B2", "kind": "gap", "x": [2.86, 3.65], "expert": "smallgap"},
+    {"id": "B3", "kind": "tire_field", "x": [4.15, 6.63], "expert": "tire"},
+    {"id": "B4", "kind": "slope_up", "x": [7.13, 9.42], "expert": "slopes"},
+    {"id": "B5", "kind": "slope_down", "x": [9.42, 11.63], "expert": "slopes"},
+    {"id": "B6", "kind": "stairs3", "x": [12.13, 15.02], "expert": "midstairs"},
+    {"id": "B7", "kind": "gap_jump", "x": [16.32, 17.76], "expert": "long"},
+    {"id": "B8", "kind": "gap_jump", "x": [17.76, 19.21], "expert": "long"},
+    {"id": "B9", "kind": "gap_jump", "x": [19.21, 20.66], "expert": "long"},
+    {"id": "B10", "kind": "tire_field", "x": [21.16, 23.64], "expert": "tire"},
+    {"id": "B11", "kind": "final_stairs8", "x": [24.14, 30.28], "expert": "highstairs"},
+    {"id": "B12", "kind": "tire_field", "x": [30.78, 33.88], "expert": "tire"},
+    {"id": "FINISH", "kind": "finish_strip", "x": [34.90, 35.90], "expert": "general"}
+  ],
+  "experts": [
+    {
+      "name": "general",
+      "core_class": "Flat",
+      "route_blocks": ["start flats", "switch buffers", "FINISH"],
+      "training_family": "combined (mixed course)",
+      "source_checkpoint": "/config/Desktop/sim/checkpoints/stage1/2026-10-18_go1-v26-triple-refine-s01-p1-d1/model_899.pt",
+      "sha256": "6607e26d81afeb60d5cfa45b453efe833c61d134d0e3a3ae52c2254b19e45674",
+      "iteration": 899
+    },
+    {
+      "name": "smallgap",
+      "core_class": "extra: small gaps",
+      "route_blocks": ["B0", "B1", "B2"],
+      "training_family": "combined_part_entrance",
+      "source_checkpoint": "/config/Desktop/sim/checkpoints/stage1/2026-10-27_go1-v110t-combined_part_entrance-s01-p1-d1/model_299.pt",
+      "sha256": "040cd7f192ff4c324314b24cb8ca8f40dbed765ede03ede010e6399a7d3b5f99",
+      "iteration": 299
+    },
+    {
+      "name": "tire",
+      "core_class": "Stepping Stone",
+      "route_blocks": ["B3", "B10", "B12"],
+      "training_family": "tire_field",
+      "source_checkpoint": "/config/Desktop/sim/checkpoints/stage1/2026-10-16_go1-v15-tire-teacher-s01-p1-d1/model_899.pt",
+      "sha256": "4f18d4bcd62608a4707ac309af65277b715b0a55431b5ee20965a56bc23f08c7",
+      "iteration": 899
+    },
+    {
+      "name": "slopes",
+      "core_class": "Slope",
+      "route_blocks": ["B4", "B5"],
+      "training_family": "combined_part_slopes",
+      "source_checkpoint": "/config/Desktop/sim/checkpoints/stage1/2026-10-27_go1-v110t-combined_part_slopes-s01-p1-d1/model_299.pt",
+      "sha256": "dae4106a0bcd73c38b42ebddefe3833d272484d1b640e2daecbda486fc3cb01b",
+      "iteration": 299
+    },
+    {
+      "name": "midstairs",
+      "core_class": "Stair",
+      "route_blocks": ["B6"],
+      "training_family": "combined_part_midstairs",
+      "source_checkpoint": "/config/Desktop/sim/checkpoints/stage1/2026-10-27_go1-v110t-combined_part_midstairs-s01-p1-d1/model_299.pt",
+      "sha256": "88037f61028c8f90f010993b106360df346851a2b203c641615694b83071ea7b",
+      "iteration": 299
+    },
+    {
+      "name": "long",
+      "core_class": "extra: jump gaps",
+      "route_blocks": ["B7", "B8", "B9"],
+      "training_family": "gaps_long",
+      "source_checkpoint": "/config/Desktop/sim/checkpoints/stage1/2026-10-17_15-32-19_2026-10-17_go1-v19p4-long-teacher-s01-p1-d1/model_899.pt",
+      "sha256": "75968c8885cfc842d1edd4f46ba15f3076d4912d100dd02a51840e99f4adbdc3",
+      "iteration": 899
+    },
+    {
+      "name": "highstairs",
+      "core_class": "Stair",
+      "route_blocks": ["B11"],
+      "training_family": "combined_part_highstairs",
+      "source_checkpoint": "/config/Desktop/sim/checkpoints/stage1/2026-10-27_go1-v110t-combined_part_highstairs-s01-p1-d1/model_299.pt",
+      "sha256": "c97f523675b83809768f3f0360401a3da09c9110d437b97a931214e35ef2a422",
+      "iteration": 299
+    },
+    {
+      "name": "junction",
+      "core_class": "extra: junction transitions",
+      "route_blocks": ["switch buffers near B7/B10"],
+      "training_family": "combined_junction",
+      "source_checkpoint": "/config/Desktop/sim/checkpoints/stage1/2026-10-19_go1-v116-junction-s01-p1-d1/model_299.pt",
+      "sha256": "d464acde18a9f4155c5c4e02d44786a3bf055f951356a0d485c203e02fd93434",
+      "iteration": 299
+    }
+  ],
+  "transition_randomization": {
+    "present_by_construction": "The part terrains (combined_part_*, tire_field, gaps_long) include flat entry and exit buffers around their core feature, so each expert saw its own boundary region during training.",
+    "missing": [
+      "randomised entry speed, yaw, base height and gait phase",
+      "height step, slope break or friction jump at the buffer boundary",
+      "reset initialisation drawn from mixed-support states"
+    ],
+    "decision": "No retraining yet. Measure each frozen expert on its own route segment first; add the missing randomisation only for segments that fail the measurement, so training budget follows evidence."
+  }
+}

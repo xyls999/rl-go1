@@ -1,0 +1,22 @@
+SCOPE repair arm (rule selector), 16 envs x 90 s, modified course
+void 1 = 16.52-16.68 (0.16 m hole); far lip 16.68; block ends 17.83
+episodes: 19
+  past 16.3 (before lip): 11
+  past 16.68 (across void 1): 10
+  past 17.83 (block 1 end): 3
+  past 18.94 (void 2 end): 0
+  median x 16.96 max x 18.4
+  fallen 17 gap 2
+
+terminal positions of episodes that reached 16.3+:
+  x= 16.96 steps=1540 fallen=True gap=False
+  x= 17.32 steps=1541 fallen=True gap=False
+  x= 17.45 steps=1541 fallen=True gap=False
+  x= 17.29 steps=1543 fallen=True gap=False
+  x= 17.30 steps=1552 fallen=True gap=False
+  x= 17.75 steps=1561 fallen=True gap=False
+  x= 17.00 steps=1570 fallen=True gap=False
+  x= 17.89 steps=1571 fallen=True gap=False
+  x= 16.52 steps=1595 fallen=False gap=True
+  x= 18.17 steps=1631 fallen=True gap=False
+  x= 18.40 steps=1639 fallen=True gap=False
